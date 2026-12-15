@@ -1,16 +1,18 @@
-# React + Vite
+# practica-rutas-react
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Práctica de rutas con React Router (Bootcamp Full Stack): zona pública, rutas anidadas y zona privada.
 
-Currently, two official plugins are available:
+## Qué incluye
+- `BrowserRouter` en `main.jsx` y las rutas en `App.jsx`.
+- Layout compartido (`AppLayout`) con barra de navegación (`NavLink`) y `<Outlet />`.
+- Rutas anidadas bajo `/productos` (`index`, `destacados`, `ofertas`); los productos salen de `public/productos.json` con el hook `useProductos`.
+- Zona privada (`/dashboard`, `/perfil`) protegida por `PrivateLayout` con `navigate(..., { replace: true })`.
+- Comodín `*` que redirige a Home.
+- La sesión es **simulada** (solo el correo en localStorage): sirve para practicar rutas, no protege datos reales.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+## Cómo arrancar
+```
+pnpm install
+pnpm dev
+```
+Otros comandos: `pnpm lint`, `pnpm build`.
