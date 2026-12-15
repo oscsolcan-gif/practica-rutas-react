@@ -1,0 +1,4 @@
+/* Los estilos salen de Bootstrap (clases en los componentes). Aquí solo lo mínimo. */
+body {
+  min-height: 100vh;
+}

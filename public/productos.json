@@ -1,0 +1,7 @@
+[
+  { "id": 1, "nombre": "Teclado mecánico", "precio": 79.9, "categoria": "destacados" },
+  { "id": 2, "nombre": "Monitor 27 pulgadas", "precio": 219.0, "categoria": "destacados" },
+  { "id": 3, "nombre": "Ratón inalámbrico", "precio": 24.5, "categoria": "destacados" },
+  { "id": 4, "nombre": "Oferta de verano: auriculares", "precio": 29.9, "categoria": "ofertas" },
+  { "id": 5, "nombre": "Oferta black friday: portátil", "precio": 499.0, "categoria": "ofertas" }
+]
