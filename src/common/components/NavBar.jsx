@@ -1,21 +1,14 @@
-import { NavLink, useNavigate } from 'react-router'
+import { NavLink } from 'react-router'
 
-export const NavBar = ({ sesion, onLogout }) => {
-  const navigate = useNavigate()
-
+export const NavBar = () => {
+  // «end» no hace falta salvo en «/»: evita que Home quede activo en todas las páginas.
   const getLinkClass = ({ isActive }) =>
     isActive ? 'nav-link active fw-bold text-primary' : 'nav-link'
-
-  // Hay una acción antes de navegar (cerrar la sesión): aquí va navigate(), no un Link.
-  const handleLogout = () => {
-    onLogout()
-    navigate('/')
-  }
 
   return (
     <nav>
       <ul className='nav nav-tabs'>
-        {/* Zona pública. «end» evita que «/» quede activo en todas las páginas */}
+        {/* Enlaces Zona Pública */}
         <li className='nav-item'>
           <NavLink to='/' end className={getLinkClass}>
             Home
@@ -27,7 +20,7 @@ export const NavBar = ({ sesion, onLogout }) => {
           </NavLink>
         </li>
 
-        {/* Zona privada */}
+        {/* Enlaces Zona Privada (aún sin proteger) */}
         <li className='nav-item'>
           <NavLink to='/dashboard' className={getLinkClass}>
             Dashboard
@@ -41,15 +34,9 @@ export const NavBar = ({ sesion, onLogout }) => {
 
         {/* Acceso */}
         <li className='nav-item ms-auto'>
-          {sesion ? (
-            <button type='button' className='btn btn-link nav-link' onClick={handleLogout}>
-              Cerrar sesión ({sesion})
-            </button>
-          ) : (
-            <NavLink to='/login' className={getLinkClass}>
-              Login
-            </NavLink>
-          )}
+          <NavLink to='/login' className={getLinkClass}>
+            Login
+          </NavLink>
         </li>
       </ul>
     </nav>

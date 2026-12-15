@@ -6,9 +6,8 @@ Práctica de rutas con React Router (Bootcamp Full Stack): zona pública, rutas 
 - `BrowserRouter` en `main.jsx` y las rutas en `App.jsx`.
 - Layout compartido (`AppLayout`) con barra de navegación (`NavLink`) y `<Outlet />`.
 - Rutas anidadas bajo `/productos` (`index`, `destacados`, `ofertas`); los productos salen de `public/productos.json` con el hook `useProductos`.
-- Zona privada (`/dashboard`, `/perfil`) protegida por `PrivateLayout` con `navigate(..., { replace: true })`.
+- Zona privada (`/dashboard`, `/perfil`) preparada pero **sin proteger todavía**, como pide la entrega del 15 de diciembre; la protección es el tema siguiente.
 - Comodín `*` que redirige a Home.
-- La sesión es **simulada** (solo el correo en localStorage): sirve para practicar rutas, no protege datos reales.
 
 ## Cómo arrancar
 ```
