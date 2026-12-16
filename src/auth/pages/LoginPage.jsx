@@ -1,35 +1,31 @@
 import { useNavigate } from 'react-router'
+import { useAuth } from '../hooks/useAuth.js'
+
+// Usuarios simulados: no hay contraseña ni servidor. Uno de cada rol para poder
+// ver que las rutas privadas se protegen según el rol.
+const ADMIN = { id: 1, name: 'Pepe', role: 'admin' }
+const USUARIO = { id: 2, name: 'Ana', role: 'user' }
 
 export const LoginPage = () => {
+  const { login } = useAuth()
   const navigate = useNavigate()
 
-  const handleLogin = (e) => {
-    e.preventDefault()
-
-    // Aquí iría la validación / petición al backend (tema siguiente). Por ahora no se guarda nada.
-    // Tras la acción, navigate(): replace evita que «Atrás» devuelva al formulario.
-    navigate('/dashboard', { replace: true })
+  const entrar = (usuario, destino) => {
+    login(usuario)
+    // replace: «Atrás» no devuelve al login
+    navigate(destino, { replace: true })
   }
 
   return (
-    <div className='col-md-6'>
+    <div>
       <h2>Iniciar sesión</h2>
-      <p className='text-body-secondary'>
-        Acceso de prueba: no se comprueba nada todavía. No hay contraseña real ni servidor.
-      </p>
-      <form onSubmit={handleLogin}>
-        <div className='mb-3'>
-          <label htmlFor='email' className='form-label'>Email</label>
-          <input id='email' type='email' className='form-control' required />
-        </div>
-        <div className='mb-3'>
-          <label htmlFor='password' className='form-label'>Contraseña</label>
-          <input id='password' type='password' className='form-control' required />
-        </div>
-        <button type='submit' className='btn btn-primary'>
-          Entrar al Dashboard
-        </button>
-      </form>
+      <p>Sesión simulada: elige con qué rol entrar.</p>
+      <button type='button' className='btn btn-primary me-2' onClick={() => entrar(ADMIN, '/dashboard')}>
+        Entrar como Admin
+      </button>
+      <button type='button' className='btn btn-outline-secondary' onClick={() => entrar(USUARIO, '/')}>
+        Entrar como Usuario
+      </button>
     </div>
   )
 }

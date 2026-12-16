@@ -1,4 +1,4 @@
-import { ListaProductos } from '../components/ListaProductos.jsx'
+import { ListaProductos } from '../../productos/components/ListaProductos.jsx'
 
 export const FeaturedPage = () => {
   return <ListaProductos categoria='destacados' titulo='Destacados' />

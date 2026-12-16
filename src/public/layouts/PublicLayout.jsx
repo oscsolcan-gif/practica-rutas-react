@@ -1,8 +1,8 @@
 import { Outlet } from 'react-router'
-import { NavBar } from '../common/components/NavBar.jsx'
+import { NavBar } from '../components/NavBar.jsx'
 
 // Layout compartido: la barra arriba y, debajo, la página que toque (Outlet).
-export const AppLayout = () => {
+export const PublicLayout = () => {
   return (
     <div className='container pt-3'>
       <p className='h1'>Rutas con React Router</p>
